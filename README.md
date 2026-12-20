@@ -46,7 +46,7 @@ The demo opens with a guided encrypt/decrypt walkthrough showing live values, pl
 - Reusing ephemeral `k` is catastrophic: it leaks a message in encryption (Exhibit 5) and the entire private key in signatures (Exhibit 9).
 - Weak message encodings can leak structure (`m=0`, `m=1`, or low-entropy domains).
 - The toy group is intentionally insecure and brute-force breakable. (Exhibit 4)
-- Post-quantum note: ElGamal over finite fields is broken by Shor's algorithm on a large quantum computer.
+- Post-quantum note: Shor's algorithm threatens ElGamal over finite fields on a sufficiently capable quantum computer. Fault tolerance helps control errors. Q-Day for ElGamal would also require enough capacity and speed to compromise deployed keys in practice.
 
 ## Real-World Usage
 

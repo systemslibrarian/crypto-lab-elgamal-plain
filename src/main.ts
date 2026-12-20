@@ -28,7 +28,7 @@ app.innerHTML = `
       <aside class="cl-hero-why" aria-label="Why it matters">
         <span class="cl-hero-why-label">WHY IT MATTERS</span>
         <p class="cl-hero-why-text">
-          The discrete-log problem underpins ElGamal, DSA, and Diffie-Hellman. Quantum computers already exist, but applying Shor’s algorithm to deployed keys would take a much larger, fault-tolerant machine. Homomorphic,
+          The discrete-log problem underpins ElGamal, DSA, and Diffie-Hellman. Quantum computers already exist. Fault tolerance controls errors during computation. Q-Day here would also require enough capacity and speed to compromise deployed keys. Homomorphic,
           non-deterministic ciphertexts power mix-nets and e-voting &mdash; yet weak groups, reused
           nonces, and malleability turn that same math into real breaks.
         </p>
