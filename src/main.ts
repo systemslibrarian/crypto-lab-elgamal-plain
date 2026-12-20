@@ -28,7 +28,7 @@ app.innerHTML = `
       <aside class="cl-hero-why" aria-label="Why it matters">
         <span class="cl-hero-why-label">WHY IT MATTERS</span>
         <p class="cl-hero-why-text">
-          The discrete-log problem underpins ElGamal, DSA, and Diffie-Hellman. Homomorphic,
+          The discrete-log problem underpins ElGamal, DSA, and Diffie-Hellman. Quantum computers already exist, but applying Shor’s algorithm to deployed keys would take a much larger, fault-tolerant machine. Homomorphic,
           non-deterministic ciphertexts power mix-nets and e-voting &mdash; yet weak groups, reused
           nonces, and malleability turn that same math into real breaks.
         </p>
@@ -392,7 +392,7 @@ app.innerHTML = `
             <tr><th scope="row">Ciphertext shape</th><td>Pair (c1, c2)</td><td>Single integer</td></tr>
             <tr><th scope="row">Native non-determinism</th><td>Yes (fresh k each encryption)</td><td>No (needs OAEP)</td></tr>
             <tr><th scope="row">Homomorphism</th><td>Multiplicative</td><td>Multiplicative (textbook)</td></tr>
-            <tr><th scope="row">Post-quantum</th><td>No (Shor breaks DLP)</td><td>No (Shor breaks factoring)</td></tr>
+            <tr><th scope="row">Post-quantum</th><td>No (discrete logarithms)</td><td>No (factoring)</td></tr>
             <tr><th scope="row">Common direct usage</th><td>E-voting, mix-nets, threshold systems</td><td>General PKI, legacy encryption/signatures</td></tr>
           </tbody>
         </table>
