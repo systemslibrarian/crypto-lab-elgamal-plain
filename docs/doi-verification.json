@@ -1,0 +1,60 @@
+{
+  "checkedUtc": "2026-12-21T13:54:12.037285+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "doi": "10.1109/TIT.1985.1057074",
+      "crossrefDoi": "10.1109/tit.1985.1057074",
+      "title": "A public key cryptosystem and a signature scheme based on discrete logarithms",
+      "crossrefTitle": [
+        "A public key cryptosystem and a signature scheme based on discrete logarithms"
+      ],
+      "authors": [
+        "T. Elgamal"
+      ],
+      "crossrefAuthors": [
+        {
+          "given": "T.",
+          "family": "Elgamal",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "year": 1985,
+      "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+      "venue": "IEEE Transactions on Information Theory",
+      "crossrefPages": "469-472",
+      "officialSource": "https://doi.org/10.1109/TIT.1985.1057074",
+      "crossrefSource": "https://api.crossref.org/works/10.1109/TIT.1985.1057074",
+      "catalogId": "CL21369",
+      "catalogRowAtCheck": 46169,
+      "citation": "T. Elgamal. A public key cryptosystem and a signature scheme based on discrete logarithms. IEEE Transactions on Information Theory, 1985, pp. 469-472.",
+      "primaryLandingStatus": "Publisher landing was unavailable during this pass; DOI registry metadata and catalog identity checked."
+    },
+    {
+      "doi": "10.17487/RFC3526",
+      "crossrefDoi": "10.17487/rfc3526",
+      "title": "More Modular Exponential (MODP) Diffie-Hellman groups for Internet Key Exchange (IKE)",
+      "authors": [
+        "T. Kivinen",
+        "M. Kojo"
+      ],
+      "year": 2003,
+      "publisher": "RFC Editor",
+      "venue": "RFC 3526",
+      "crossrefPages": null,
+      "officialSource": "https://www.rfc-editor.org/info/rfc3526",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/rfc3526",
+      "catalogId": null,
+      "catalogRowAtCheck": null,
+      "citation": "T. Kivinen, M. Kojo. More Modular Exponential (MODP) Diffie-Hellman groups for Internet Key Exchange (IKE). RFC 3526, 2003.",
+      "catalogIdentityStatus": "Unresolved after bounded exact-DOI and title lookups; no catalog identity assigned."
+    }
+  ]
+}
