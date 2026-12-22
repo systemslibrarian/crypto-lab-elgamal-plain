@@ -1,4 +1,5 @@
 import { qrMarkup, mountQRPanel } from './qrPanel';
+import { mountElGamalChallenge } from './student-challenge';
 import './style.css';
 import { decrypt, encrypt, encryptWithEphemeral, generateKeyPair, messageToText, multiplyHomomorphic, rerandomize, textToMessage, type ElGamalCiphertext, type ElGamalKeyPair } from './elgamal';
 import { GROUP14, TOY_GROUP, type ElGamalGroup } from './groups';
@@ -34,6 +35,7 @@ app.innerHTML = `
         </p>
       </aside>
     </header>
+    <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
 
     <ul class="legend" aria-label="Color key for the variables used below">
         <li><span class="swatch pub" aria-hidden="true"></span> public key y</li>
@@ -412,6 +414,10 @@ app.innerHTML = `
       <p class="note">Cross-links: crypto-lab-threshold-decrypt, crypto-lab-rsa-forge, crypto-lab-blind-sign, crypto-lab-ecdsa-forge, crypto-lab-zk-proof-lab.</p>
     </section>
 
+  </main>
+
+    <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
+
     <footer class="site-footer">
       <p>Related demos:
         <a href="https://systemslibrarian.github.io/crypto-lab-rsa-forge/" target="_blank" rel="noopener noreferrer">crypto-lab-rsa-forge</a> ·
@@ -421,7 +427,6 @@ app.innerHTML = `
       </p>
       <p>All computation runs locally in your browser. No data leaves your device. Toy group is intentionally insecure &mdash; for learning only.</p>
     </footer>
-  </main>
 `;
 
 const groupSelect = must<HTMLSelectElement>('group-select');
@@ -1558,3 +1563,17 @@ must<HTMLButtonElement>('sigreuse-btn').addEventListener('click', () => {
 });
 
 mountQRPanel();
+
+// --- Challenge: the student's own attack in Python ---------------------------
+
+const challenge = must<HTMLElement>('challenge');
+mountElGamalChallenge(challenge);
+
+// The catalog's earlier Challenge links used these two names.
+const openOldLinks = (): void => {
+  if (location.hash !== '#student-adversary' && location.hash !== '#attack-challenge') return;
+  history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+  challenge.scrollIntoView({ block: 'start' });
+};
+openOldLinks();
+window.addEventListener('hashchange', openOldLinks);

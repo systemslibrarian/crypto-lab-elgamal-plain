@@ -107,7 +107,7 @@ body {
 
 .page {
   width: min(1080px, 100% - 1.5rem);
-  margin: 1rem auto 2.5rem;
+  margin: 1rem auto;
   display: grid;
   gap: 1rem;
   counter-reset: exhibit;
@@ -701,6 +701,9 @@ tbody th[scope='row'] {
   font-size: 0.85rem;
   text-align: center;
   padding: 0 0.5rem;
+  /* The footer stands below the Challenge, outside .page, so it sets its own width. */
+  width: min(1080px, 100% - 1.5rem);
+  margin: 1rem auto 2.5rem;
 }
 
 .site-footer p {
@@ -790,6 +793,70 @@ tbody th[scope='row'] {
 .qr-trial summary { cursor:pointer; }
 .qr-card .output { white-space:pre-wrap; overflow-wrap:anywhere; padding-right:.7rem; }
 @media(max-width:640px){ .qr-card .grid { grid-template-columns:1fr; } .qr-settings { flex-direction:column; } }
+
+/* --- Student Challenge (the shared panel brings its own stylesheet) ------- */
+
+.page > .challenge-callout {
+  margin: 0;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--public);
+  border-radius: 12px;
+  background-color: color-mix(in srgb, var(--public) 12%, var(--surface));
+}
+
+.challenge-callout a {
+  color: var(--text);
+  font-weight: 700;
+  text-underline-offset: 0.18em;
+}
+
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --accent: var(--public);
+  --student-accent: var(--public);
+  --student-accent-hover: var(--t-pub);
+  --student-accent-ink: var(--bg);
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--bg-soft);
+  --student-surface: var(--surface);
+  --student-surface-2: var(--surface-2);
+  --student-surface-3: var(--line);
+  --student-border: var(--line);
+  --student-border-strong: var(--line-strong);
+  --student-text: var(--text);
+  --student-text-dim: var(--text-soft);
+  --student-text-muted: var(--text-soft);
+  --student-neutral: var(--text-soft);
+  --student-neutral-bg: var(--surface-2);
+  --student-warning: var(--t-k);
+  --student-warning-bg: color-mix(in srgb, var(--ephemeral) 12%, var(--surface));
+  --student-alarm: var(--t-bad);
+  --student-alarm-bg: color-mix(in srgb, var(--private) 16%, var(--surface));
+  --student-alarm-ink: var(--text);
+  --student-ok: var(--t-ok);
+  --student-ok-bg: color-mix(in srgb, var(--ok) 14%, var(--surface));
+  --student-ok-ink: var(--text);
+  --student-mono: var(--font-mono);
+  --student-display: var(--font-display);
+  box-sizing: border-box;
+  width: min(1080px, 100% - 1.5rem);
+  margin: 0 auto;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  scroll-margin-top: 5.5rem;
+}
+
+/* This page styles plain buttons, labels and tables. The panel has its own rules for them. */
+#challenge button { background-image: none; }
+#challenge label { gap: 0; }
+#challenge table { min-width: 0; }
+
+@media (min-width: 640px) {
+  #challenge,
+  .site-footer { width: min(1080px, 100% - 2rem); }
+  #challenge { padding: 1.3rem; }
+}
 
 #further-reading, #further-reading * { box-sizing: border-box; }
 #further-reading {

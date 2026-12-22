@@ -30,3 +30,4 @@ dist-ssr
 chat.md
 
 mutation-logs/
+__pycache__/

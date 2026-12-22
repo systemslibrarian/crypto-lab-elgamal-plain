@@ -1,0 +1,208 @@
+{
+  "recordedAt": "2026-12-22T04:27:59.293Z",
+  "testFile": "src/challenge/message-bit.test.ts",
+  "sourceSha256": "6291307d2fa781ac453bf20b15eda87e73d77fe07b8a680ac0631c4737af28be",
+  "baselineArtifactSha256": "5b7ac0a12161fca1edae305ed08802dd95427401526a9c2849da883a0e8388f2",
+  "restoredArtifactSha256": "5b7ac0a12161fca1edae305ed08802dd95427401526a9c2849da883a0e8388f2",
+  "mutations": [
+    {
+      "name": "the opposite answer wins",
+      "file": "src/challenge/message-bit.ts",
+      "artifactSha256": "6005e3836a6315e9fdb8a4b011d926cd03c562231de97a566f4aacc8926149ef",
+      "failedTest": "counts an answer as a win exactly when it equals the hidden bit"
+    },
+    {
+      "name": "every answer wins",
+      "file": "src/challenge/message-bit.ts",
+      "artifactSha256": "e9caae1f078b07191b0987ddfcab0771e2b0a07b6e271b67e15d31b69b6218b0",
+      "failedTest": "counts an answer as a win exactly when it equals the hidden bit"
+    },
+    {
+      "name": "the answer 1 always wins",
+      "file": "src/challenge/message-bit.ts",
+      "artifactSha256": "03c8c9b6fd1b63b2ee3e8b4d436e589ec9502f73288d81fc881099b6ca43e58c",
+      "failedTest": "counts an answer as a win exactly when it equals the hidden bit"
+    },
+    {
+      "name": "the answer of the built-in attacker decides",
+      "file": "src/challenge/message-bit.ts",
+      "artifactSha256": "fc181e99d37c695e9e67c081ee54bc03248594605c62e2ec202edb8b6a779c7a",
+      "failedTest": "counts an answer as a win exactly when it equals the hidden bit"
+    },
+    {
+      "name": "the reported hidden bit is the answer",
+      "file": "src/challenge/message-bit.ts",
+      "artifactSha256": "36db0346640cbcb5fbd996c683133ada0dc0a3d7bfe1597c36cc37531e9891a9",
+      "failedTest": "counts an answer as a win exactly when it equals the hidden bit"
+    },
+    {
+      "name": "the advantage is measured with the wrong bit",
+      "file": "src/challenge/message-bit.ts",
+      "artifactSha256": "34d24b38847282960afb5b93748649c7aab6712204433eeccb2f00ae2bd98101",
+      "failedTest": "counts an answer as a win exactly when it equals the hidden bit"
+    },
+    {
+      "name": "the message to the student names the wrong hidden bit",
+      "file": "src/challenge/message-bit.ts",
+      "artifactSha256": "7c656f66fc90e736c463ac29ebdc7fe17a5297d5ccbf40f2314740c0e809c805",
+      "failedTest": "counts an answer as a win exactly when it equals the hidden bit"
+    },
+    {
+      "name": "a lost game is called correct",
+      "file": "src/challenge/message-bit.ts",
+      "artifactSha256": "b4dbd87044fcbde748131f4ef92140a008bb0a80092ecef2ec58615f15cd35b6",
+      "failedTest": "counts an answer as a win exactly when it equals the hidden bit"
+    },
+    {
+      "name": "both messages may have the same character",
+      "file": "src/challenge/message-bit.ts",
+      "artifactSha256": "4b2c9e2961c76c742321c59065a603150d9c44e4d23927923e94984edf1633fd",
+      "failedTest": "draws two messages from 1 to q, exactly one of them a square, in either order"
+    },
+    {
+      "name": "both messages always have the same character",
+      "file": "src/challenge/message-bit.ts",
+      "artifactSha256": "b1dafaa679cc900bb3370bbc3ab4d5b364575ebbb9ab4366bbca2a5f93bc6b78",
+      "failedTest": "draws two messages from 1 to q, exactly one of them a square, in either order"
+    },
+    {
+      "name": "m0 is always the square",
+      "file": "src/challenge/message-bit.ts",
+      "artifactSha256": "afa8b99b57fbb8627bae3e0533cac04d599d74d815db18a6c979e34172b850ff",
+      "failedTest": "draws two messages from 1 to q, exactly one of them a square, in either order"
+    },
+    {
+      "name": "messages may be larger than q",
+      "file": "src/challenge/message-bit.ts",
+      "artifactSha256": "7b6fc864220ccb8d8131161a7c18b77a84291d79827cf28f8bf33f2458e36fd8",
+      "failedTest": "draws two messages from 1 to q, exactly one of them a square, in either order"
+    },
+    {
+      "name": "every game has the same messages",
+      "file": "src/challenge/message-bit.ts",
+      "artifactSha256": "ca26ebce3cb2d9aef1f6006e8d16e2f6c6a9afebbcb1d9a6ed5aeb989b0816ee",
+      "failedTest": "makes a new key, a new nonce and new messages for every game"
+    },
+    {
+      "name": "the same game is played again and again",
+      "file": "src/challenge/message-bit.ts",
+      "artifactSha256": "d27e6e9050ad0365b9c51391f7c67c41f2b42562fb9ab134fb19b96460af9382",
+      "failedTest": "makes a new key, a new nonce and new messages for every game"
+    },
+    {
+      "name": "a ciphertext that does not decrypt still counts",
+      "file": "src/challenge/message-bit.ts",
+      "artifactSha256": "1c23eeea910ba85a67b7657556645773a450b8e9bcdf9363fdd93f7f5d0b2bcc",
+      "failedTest": "refuses a game when the lab cannot decrypt its own ciphertext"
+    },
+    {
+      "name": "the hidden bit is always 0",
+      "file": "src/challenge/message-bit.ts",
+      "artifactSha256": "d5e2e71ebb20a79785cfc4e484edabb5eb6104561509d0b9a51432da5b07e486",
+      "failedTest": "takes the hidden bit from one random byte of the browser"
+    },
+    {
+      "name": "the first exercise encodes its messages",
+      "file": "src/challenge/message-bit.ts",
+      "artifactSha256": "9959a1b37cc360daead9e85f5fa5532d836e31b86273b1946bef627401f4889a",
+      "failedTest": "pins the group, the settings, the one call and the eight values that it returns"
+    },
+    {
+      "name": "the second exercise encrypts raw messages",
+      "file": "src/challenge/message-bit.ts",
+      "artifactSha256": "7fe20769cfe66b8bb46e746c33eb34bf699ea90c9c3b084f766e60fc430df381",
+      "failedTest": "pins the group, the settings, the one call and the eight values that it returns"
+    },
+    {
+      "name": "every game uses raw messages",
+      "file": "src/challenge/message-bit.ts",
+      "artifactSha256": "6fe8748e94a8d979cf48b6565848332f4eb6cf1463d0cdefeaf3fea2f9a3e307",
+      "failedTest": "is always won on raw messages, and the same attack always answers 0 after the encoding"
+    },
+    {
+      "name": "the toy group is used",
+      "file": "src/challenge/message-bit.ts",
+      "artifactSha256": "66ffa9b34e4a3af060dc2f78e3f5fd573c2662ad48f00dc9fb2b1ae837e4513b",
+      "failedTest": "pins the group, the settings, the one call and the eight values that it returns"
+    },
+    {
+      "name": "two calls are allowed",
+      "file": "src/challenge/message-bit.ts",
+      "artifactSha256": "093047317e8db9108274f359df9ed2aa21bcecce9903dca74aeb0375d2bcd280",
+      "failedTest": "pins the group, the settings, the one call and the eight values that it returns"
+    },
+    {
+      "name": "the call is not counted",
+      "file": "src/challenge/message-bit.ts",
+      "artifactSha256": "360b49dde82c5274126e0922889de15068d772cf6c7c5d3e9ab16f355bc80d7e",
+      "failedTest": "stops the game on another answer, an argument to challenge() or a second call"
+    },
+    {
+      "name": "numbers are one byte shorter",
+      "file": "src/challenge/message-bit.ts",
+      "artifactSha256": "3f326d7e48f4ffa771c5a6de01d08f5fab7bad81bd16bcea3a460018acc4e263",
+      "failedTest": "pins the group, the settings, the one call and the eight values that it returns"
+    },
+    {
+      "name": "numbers are sent with the least significant byte first",
+      "file": "src/challenge/message-bit.ts",
+      "artifactSha256": "7f2547ebc529b45682aae772377377c8dd301e1c58a3d2a8c5477030e36e6d94",
+      "failedTest": "pins the group, the settings, the one call and the eight values that it returns"
+    },
+    {
+      "name": "the wrong setting is named",
+      "file": "src/challenge/message-bit.ts",
+      "artifactSha256": "04cea4061e10be8da47a5f7820c3f85adc1923f5e2cab268987fba0100734168",
+      "failedTest": "pins the group, the settings, the one call and the eight values that it returns"
+    },
+    {
+      "name": "c1 is sent as c2",
+      "file": "src/challenge/message-bit.ts",
+      "artifactSha256": "bc394cc5fe6ea1c8c825e0af53b42f8a51a4561e95fd06ba5413194b4a3ea9f0",
+      "failedTest": "pins the group, the settings, the one call and the eight values that it returns"
+    },
+    {
+      "name": "m0 and m1 are swapped",
+      "file": "src/challenge/message-bit.ts",
+      "artifactSha256": "7b04cd926a29e3223d042a27f72e7bdfb678fca7b6f63c7615951bbdead3f004",
+      "failedTest": "pins the group, the settings, the one call and the eight values that it returns"
+    },
+    {
+      "name": "the hidden bit is sent along",
+      "file": "src/challenge/message-bit.ts",
+      "artifactSha256": "58655d0bdbf010214d15507e20fb7795c01481faeab80718d9d8a1396891d0a6",
+      "failedTest": "pins the group, the settings, the one call and the eight values that it returns"
+    },
+    {
+      "name": "an argument to challenge() is ignored",
+      "file": "src/challenge/message-bit.ts",
+      "artifactSha256": "dbea8f42ad2bf254cc96d8a11f56be011f95e58547f455b96ad2f0d9a149dd45",
+      "failedTest": "stops the game on another answer, an argument to challenge() or a second call"
+    },
+    {
+      "name": "any number is an answer",
+      "file": "src/challenge/message-bit.ts",
+      "artifactSha256": "17df8651c0beee4369ea4013d2d36c6b56ff4f2fa92bafba6f22a9c0c1784df2",
+      "failedTest": "stops the game on another answer, an argument to challenge() or a second call"
+    },
+    {
+      "name": "text is an answer",
+      "file": "src/challenge/message-bit.ts",
+      "artifactSha256": "a9aecc596980cab095a237400fdb280701f6f9b1defcd21f28e8fbe7d1250108",
+      "failedTest": "stops the game on another answer, an argument to challenge() or a second call"
+    },
+    {
+      "name": "the record names the wrong character for m0",
+      "file": "src/challenge/message-bit.ts",
+      "artifactSha256": "8b3f714d19ce3aeab3f2c99e09b4f0f47efc04344701b94f25207bc61c2ac6ed",
+      "failedTest": "is always won on raw messages, and the same attack always answers 0 after the encoding"
+    },
+    {
+      "name": "the record names the wrong character for c2",
+      "file": "src/challenge/message-bit.ts",
+      "artifactSha256": "899241990a84b37518acdba61f7ecbef995d57d84524aa3479c2e34f4c3f234c",
+      "failedTest": "is always won on raw messages, and the same attack always answers 0 after the encoding"
+    }
+  ],
+  "allKilled": true
+}

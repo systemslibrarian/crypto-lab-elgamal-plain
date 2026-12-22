@@ -16,6 +16,7 @@ This project is an educational, no-backend lab for plain ElGamal encryption, imp
 - Includes an interactive **Security Lab** that lets you break the scheme yourself
 - Includes a side-by-side ElGamal vs RSA exhibit
 - Explores Cramer–Shoup's validity check with a toy consistent-key histogram and rejection ledger
+- Ends with a **Challenge**: students write a Python program that tells which of two messages was encrypted, and measure how often it is right
 
 The app includes two parameter sets:
 
@@ -39,6 +40,39 @@ Do not use this for bulk file encryption. Plain ElGamal ciphertexts are large an
 **[systemslibrarian.github.io/crypto-lab-elgamal-plain](https://systemslibrarian.github.io/crypto-lab-elgamal-plain/)**
 
 The demo opens with a guided encrypt/decrypt walkthrough showing live values, plots the discrete-log hardness as a `g^x mod p` scatter, and demonstrates multiplicative homomorphism and ciphertext re-randomization. A Security Lab lets you trigger the failure modes yourself — discrete-log key recovery on the toy group, ephemeral-key reuse, ciphertext malleability, and signature nonce reuse — and an authenticated ElGamal exhibit shows the fix. You can switch between the toy group (`p = 2039`) and RFC 3526 Group 14.
+
+## Challenge: Tell Which Message Was Encrypted
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-elgamal-plain/#challenge) lets
+students write and run Python in the page. It has two exercises at intermediate level. Both use the
+2048-bit group (RFC 3526 Group 14), and you can run the same program in both.
+
+| Exercise | How the messages are written | Predicted result of the worked attack |
+| --- | --- | --- |
+| Raw messages | as they are (setting B of the exhibit "Attack: The Bit ElGamal Leaks") | wins every game, signed advantage 1 |
+| Subgroup encoding | m stays m when it is a square and becomes p − m when it is not (setting C) | wins half of the games, signed advantage 0 |
+
+Every game makes a new key, a new random `k` and two new messages. Exactly one of the two original
+messages is a square modulo p. The lab flips a fair coin to choose the hidden bit. It encrypts `m0`
+when the bit is 0, and `m1` when it is 1. The program calls `oracle.challenge()` once and receives the
+public numbers `p`, `g`, `y`, `c1`, `c2`, `m0` and `m1`. It must return 0 or 1.
+
+**Win rule.** A game is won when the answer equals the hidden bit. A program that only guesses wins
+half of the games. The signed advantage is 2 × success − 1. A Python exception, a second call,
+an answer other than 0 or 1, or a timeout stops the run as an error. An error is never counted as a
+win or a loss.
+
+The second result shows that the encoding stops this one attack. It does not prove that the
+encrypted message is secret: that also needs the Decision Diffie–Hellman assumption. The ciphertext
+can still be changed by an attacker, as the exhibit "Attack: Ciphertext Malleability" shows.
+
+The game runs the same function as the exhibit, `runIndCpaGame` in `src/qrGame.ts`. The rules of the
+Challenge are in `src/challenge/message-bit.ts`. Python runs in the browser with Pyodide, which is
+served from this site. The page loads it when you run a program for the first time.
+
+**Python kit.** The panel links to `elgamal-plain-python-kit.zip`, which plays the same games on
+your own computer. It needs Python 3.10 or newer and nothing else. Its source is in
+[`python/`](python/), with its own [README](python/README.md).
 
 ## What Can Go Wrong
 
@@ -80,9 +114,10 @@ npm run dev
 npm install
 npm run dev     # local dev server
 npm run build   # type-check (tsc) + production build
-npm test        # Vitest suite (run once)
+npm test        # Python kit tests, then the Vitest suite (run once)
 npm run test:watch
-npm run test:e2e  # Playwright: a11y scan + functional claims, against the built page
+npm run test:e2e  # Playwright: a11y scan, functional claims and the Challenge, against the built page
+npm run test:challenge-mutations  # proves that the Challenge tests notice a broken rule
 ```
 
 A committed Vitest suite proves the correctness of every primitive and every attack, so the
@@ -94,6 +129,7 @@ educational claims are permanent and regression-checked, not ad hoc:
 - `authenticated.test.ts` — authenticated round-trip plus rejection of malleability and forged tags
 - `cramerShoup.test.ts` — CS round-trips, subgroup rejection, exact toy-key counts, query leakage, and the toy collision boundary
 - `signatures.test.ts` — sign/verify, forgery rejection, the congruence solver, and full key recovery from a reused nonce
+- `challenge/message-bit.test.ts` — the rules of the Challenge: 9 tests, with key pairs published by NIST
 
 A Playwright suite then drives the built page in Chromium, so the exhibits are checked as rendered,
 not just as modules:
@@ -105,6 +141,15 @@ not just as modules:
   the baby-step/giant-step recovery together with its own step counter, each attack's recovered
   secret, the authenticated-ElGamal rejection, the signing congruence, and every failure path's
   error message
+- `e2e/challenge.spec.ts` — runs real Python in the page and checks the panel, both exercises and the errors
+
+The Python kit has 11 tests of its own (`npm run test:python`). The page and the kit are two separate
+versions of the same game, and both must agree with `python/fixtures/message-bit.json`. That file was
+made with OpenSSL and GNU `bc`, not with this lab's code.
+
+`npm run test:challenge-mutations` puts 33 deliberate mistakes into the rules of the Challenge, one at a
+time. Each one changes the production build and makes a named test fail. The measured hashes are in
+`mutation-evidence-challenge.json`.
 
 CI runs both suites on every pull request (`.github/workflows/ci.yml`) and gates the GitHub Pages
 deploy on a green run (`.github/workflows/deploy.yml`).
