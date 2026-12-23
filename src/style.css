@@ -105,9 +105,15 @@ body {
 
 /* --- Layout --------------------------------------------------------------- */
 
-.page {
+/* The page's one content column (#app): <main>, the Challenge panel after it, then Further reading, Related demos
+   and the verse, all with the same left and right edges. */
+.page-column {
   width: min(1080px, 100% - 1.5rem);
-  margin: 1rem auto;
+  margin: 0 auto;
+}
+
+.page {
+  margin: 1rem 0;
   display: grid;
   gap: 1rem;
   counter-reset: exhibit;
@@ -694,30 +700,6 @@ tbody th[scope='row'] {
   gap: 0.5rem;
 }
 
-/* --- Footer --------------------------------------------------------------- */
-
-.site-footer {
-  color: var(--text-soft);
-  font-size: 0.85rem;
-  text-align: center;
-  padding: 0 0.5rem;
-  /* The footer stands below the Challenge, outside .page, so it sets its own width. */
-  width: min(1080px, 100% - 1.5rem);
-  margin: 1rem auto 2.5rem;
-}
-
-.site-footer p {
-  margin: 0;
-  max-width: 60ch;
-  margin-inline: auto;
-}
-
-.site-footer a {
-  /* AA-tuned link color in both themes; UA default link blue fails on the
-     dark page background. */
-  color: var(--t-pub);
-}
-
 /* --- Accessibility utilities ---------------------------------------------- */
 
 .visually-hidden {
@@ -735,8 +717,11 @@ tbody th[scope='row'] {
 /* --- Responsive: two/three column layouts on wider screens ---------------- */
 
 @media (min-width: 640px) {
-  .page {
+  .page-column {
     width: min(1080px, 100% - 2rem);
+  }
+
+  .page {
     margin-top: 1.5rem;
   }
 
@@ -810,6 +795,67 @@ tbody th[scope='row'] {
   text-underline-offset: 0.18em;
 }
 
+/* --- Exhibit strip: a jump menu to every exhibit, then the Challenge -------
+   --strip-line is this lab's control border (--line-strong): 3.13:1 against the lightest page background behind
+   the strip, 3.71:1 against a cell and 3.15:1 against a hovered cell. Each cell draws its own top and left line; the
+   list draws the right and bottom edge. A cell's number is the badge its card shows, so the two unnumbered cards
+   read QR and CS here as they do on the page. Sixteen cells do not fit one readable row, so a desktop shows two
+   rows of eight, a narrow window four columns and a phone two. */
+.exhibit-strip { --strip-line: var(--line-strong); margin: .25rem 0; }
+.exhibit-strip > ol {
+  display: grid;
+  grid-auto-flow: row;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.exhibit-strip > ol > li { display: flex; }
+.exhibit-strip-item {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .65rem .7rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 var(--strip-line);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  overflow-wrap: break-word;
+  cursor: pointer;
+}
+.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-soft); font-size: .68rem; letter-spacing: .08em; }
+.exhibit-strip-item:hover { background: color-mix(in srgb, var(--public) 8%, var(--surface)); }
+.exhibit-strip-item:focus-visible { outline: 2px solid var(--public); outline-offset: -2px; }
+.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--public); }
+.exhibit-strip-item[aria-current="true"] .exhibit-strip-num { color: var(--t-pub); }
+@media (max-width: 980px) {
+  .exhibit-strip > ol { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .exhibit-strip > ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip > ol > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+/* A jump from the strip lands the exhibit's top just under the sticky top bar. */
+.page > section[id] { scroll-margin-top: 5.5rem; }
+
 #challenge {
   /* The shared panel reads these names. They point at this lab's own colours. */
   --accent: var(--public);
@@ -839,8 +885,7 @@ tbody th[scope='row'] {
   --student-mono: var(--font-mono);
   --student-display: var(--font-display);
   box-sizing: border-box;
-  width: min(1080px, 100% - 1.5rem);
-  margin: 0 auto;
+  margin: 0;
   padding: 1rem;
   border: 1px solid var(--line);
   border-radius: 16px;
@@ -853,35 +898,35 @@ tbody th[scope='row'] {
 #challenge table { min-width: 0; }
 
 @media (min-width: 640px) {
-  #challenge,
-  .site-footer { width: min(1080px, 100% - 2rem); }
   #challenge { padding: 1.3rem; }
 }
 
-#further-reading, #further-reading * { box-sizing: border-box; }
-#further-reading {
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 1.5rem auto;
-  padding: 1rem;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface);
-  color: var(--text);
-  overflow-wrap: anywhere;
-}
-#further-reading h2 { margin-top: 0; }
-#further-reading ul { padding-left: 1.25rem; list-style: disc; }
-#further-reading li + li { margin-top: 0.9rem; }
-#further-reading a { color: var(--text); text-decoration: underline; text-underline-offset: 0.12em; }
+/* --- The end of the page: Further reading, Related demos and the verse ------
+   Outside <main>, after the Challenge panel, in the same column (#app). Colours map to this lab's names:
+   --surface, --text-soft for --text-dim, --line for --border, --t-pub for link text. */
 
-/* Related demos follows Further reading (both rendered from src/further-reading.ts) in the same column. */
-.related-demos { box-sizing: border-box; width: calc(100% - 2rem); max-width: 1100px; margin: 0 auto 1.5rem; }
-.related-demos h2 { margin: 0 0 0.5rem; font-size: 1.3rem; line-height: 1.3; }
-.related-demos ul { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+#further-reading,
+.related-demos,
+.scripture-footer { box-sizing: border-box; }
+#further-reading {
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+#further-reading h2,
+.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 .85rem; color: var(--text-soft); line-height: 1.55; }
+#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
+/* The user agent's link blue fails contrast on this dark surface. */
+#further-reading a { color: var(--text); text-decoration: underline; text-underline-offset: 0.12em; }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
 .related-demos a {
   display: inline-block;
-  padding: 0.4rem 0.75rem;
+  padding: .4rem .75rem;
   border: 1px solid var(--line);
   border-radius: 999px;
   color: var(--t-pub);
@@ -889,3 +934,9 @@ tbody th[scope='row'] {
 }
 .related-demos a:hover,
 .related-demos a:focus-visible { border-color: var(--t-pub); text-decoration: underline; }
+.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--line); color: var(--text-soft); text-align: center; }
+.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
+.scripture-footer .footer-links { font-size: .85rem; }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem .9rem .85rem; }
+}

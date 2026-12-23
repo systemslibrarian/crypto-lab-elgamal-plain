@@ -38,6 +38,27 @@ app.innerHTML = `
     </header>
     <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
 
+    <nav class="exhibit-strip" aria-label="Exhibits">
+      <ol role="list">
+        <li><a class="exhibit-strip-item" href="#walkthrough"><span class="exhibit-strip-num" aria-hidden="true">01</span> Guided Walkthrough</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit1"><span class="exhibit-strip-num" aria-hidden="true">02</span> How ElGamal Works</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-dlog"><span class="exhibit-strip-num" aria-hidden="true">03</span> Visualizing the Hard Problem</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit2"><span class="exhibit-strip-num" aria-hidden="true">04</span> Multiplicative Homomorphism</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit3"><span class="exhibit-strip-num" aria-hidden="true">05</span> Re-randomization and Mix-Nets</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit4"><span class="exhibit-strip-num" aria-hidden="true">06</span> Attack: Cracking the Key</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit5"><span class="exhibit-strip-num" aria-hidden="true">07</span> Attack: Ephemeral-Key Reuse</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit6"><span class="exhibit-strip-num" aria-hidden="true">08</span> Attack: Ciphertext Malleability</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-qr"><span class="exhibit-strip-num" aria-hidden="true">QR</span> Attack: The Bit ElGamal Leaks</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit7"><span class="exhibit-strip-num" aria-hidden="true">09</span> Defense: Authenticated ElGamal</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit-cs"><span class="exhibit-strip-num" aria-hidden="true">CS</span> Defense: Cramer–&#8288;Shoup</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit8"><span class="exhibit-strip-num" aria-hidden="true">10</span> ElGamal Signatures</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit9"><span class="exhibit-strip-num" aria-hidden="true">11</span> Attack: Signature Nonce Reuse &rarr; Key Recovery</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit10"><span class="exhibit-strip-num" aria-hidden="true">12</span> ElGamal vs RSA</a></li>
+        <li><a class="exhibit-strip-item" href="#exhibit11"><span class="exhibit-strip-num" aria-hidden="true">13</span> Why ElGamal Matters Today</a></li>
+        <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">14</span> Challenge</a></li>
+      </ol>
+    </nav>
+
     <ul class="legend" aria-label="Color key for the variables used below">
         <li><span class="swatch pub" aria-hidden="true"></span> public key y</li>
         <li><span class="swatch priv" aria-hidden="true"></span> private key x</li>
@@ -47,7 +68,7 @@ app.innerHTML = `
         <li><span class="swatch m" aria-hidden="true"></span> message m</li>
       </ul>
 
-    <section class="card walkthrough" aria-labelledby="walkthrough-title">
+    <section id="walkthrough" class="card walkthrough" aria-labelledby="walkthrough-title">
       <h2 id="walkthrough-title"><span class="badge" aria-hidden="true"></span> Guided Walkthrough</h2>
       <p class="lesson">New to ElGamal? Step through one complete encryption and decryption with every value computed
         live in the toy group. Move at your own pace with Previous and Next; the math builds up as you go.</p>
@@ -60,7 +81,7 @@ app.innerHTML = `
       <div id="wt-steps" class="wt-steps"></div>
     </section>
 
-    <section class="card" aria-labelledby="exhibit1-title">
+    <section id="exhibit1" class="card" aria-labelledby="exhibit1-title">
       <h2 id="exhibit1-title"><span class="badge" aria-hidden="true"></span> How ElGamal Works</h2>
       <p class="lesson">Security rests on the <strong>discrete logarithm problem</strong>: the public key is
         <code>y = g<sup>x</sup> mod p</code>, yet recovering the private key <code>x</code> from <code>y</code>
@@ -115,7 +136,7 @@ app.innerHTML = `
       </div>
     </section>
 
-    <section class="card" aria-labelledby="exhibit-dlog-title">
+    <section id="exhibit-dlog" class="card" aria-labelledby="exhibit-dlog-title">
       <h2 id="exhibit-dlog-title"><span class="badge" aria-hidden="true"></span> Visualizing the Hard Problem</h2>
       <p class="lesson">Forward is easy: pick an exponent <code>x</code> and compute <code>y = g<sup>x</sup> mod p</code>.
         Backward &mdash; finding <code>x</code> from <code>y</code> &mdash; has no shortcut. The plot shows
@@ -132,7 +153,7 @@ app.innerHTML = `
       <p id="viz-readout" class="note" aria-live="polite">x = 1, y = g^1 mod p = 2</p>
     </section>
 
-    <section class="card" aria-labelledby="exhibit2-title">
+    <section id="exhibit2" class="card" aria-labelledby="exhibit2-title">
       <h2 id="exhibit2-title"><span class="badge" aria-hidden="true"></span> Multiplicative Homomorphism</h2>
       <p class="lesson">Multiplying two ciphertexts componentwise yields an encryption of the <em>product</em> of the
         plaintexts &mdash; no key required. This algebraic structure is the foundation of e-voting tallies and
@@ -151,7 +172,7 @@ app.innerHTML = `
       </div>
     </section>
 
-    <section class="card" aria-labelledby="exhibit3-title">
+    <section id="exhibit3" class="card" aria-labelledby="exhibit3-title">
       <h2 id="exhibit3-title"><span class="badge" aria-hidden="true"></span> Re-randomization and Mix-Nets</h2>
       <p class="lesson">Anyone holding only the public key can refresh a ciphertext into a brand-new one that decrypts to the
         <em>same</em> plaintext. Chain this with shuffling and an observer cannot link inputs to outputs &mdash;
@@ -174,7 +195,7 @@ app.innerHTML = `
       <span class="section-divider-label">Security Lab &mdash; break it yourself</span>
     </div>
 
-    <section class="card attack" aria-labelledby="exhibit4-title">
+    <section id="exhibit4" class="card attack" aria-labelledby="exhibit4-title">
       <h2 id="exhibit4-title"><span class="badge attack-badge" aria-hidden="true"></span> Attack: Cracking the Key</h2>
       <p class="lesson">ElGamal is only as strong as the discrete logarithm is hard. The toy group's subgroup order is
         ~1019, so we can recover the private key from the public key directly with baby-step/giant-step.
@@ -188,7 +209,7 @@ app.innerHTML = `
       </div>
     </section>
 
-    <section class="card attack" aria-labelledby="exhibit5-title">
+    <section id="exhibit5" class="card attack" aria-labelledby="exhibit5-title">
       <h2 id="exhibit5-title"><span class="badge attack-badge" aria-hidden="true"></span> Attack: Ephemeral-Key Reuse</h2>
       <p class="lesson">The ephemeral <code>k</code> must be fresh and secret for every message. Reuse it across two
         messages and the ciphertexts share <code>c1</code>; anyone who learns one plaintext recovers the other
@@ -206,7 +227,7 @@ app.innerHTML = `
       </div>
     </section>
 
-    <section class="card attack" aria-labelledby="exhibit6-title">
+    <section id="exhibit6" class="card attack" aria-labelledby="exhibit6-title">
       <h2 id="exhibit6-title"><span class="badge attack-badge" aria-hidden="true"></span> Attack: Ciphertext Malleability</h2>
       <p class="lesson">Plain ElGamal is <strong>not</strong> CCA-secure. Without the key &mdash; without even knowing the
         plaintext &mdash; an attacker multiplies <code>c2</code> by a factor <code>t</code> and the owner's
@@ -228,7 +249,7 @@ app.innerHTML = `
 
     ${qrMarkup}
 
-    <section class="card defense" aria-labelledby="exhibit7-title">
+    <section id="exhibit7" class="card defense" aria-labelledby="exhibit7-title">
       <h2 id="exhibit7-title"><span class="badge defense-badge" aria-hidden="true"></span> Defense: Authenticated ElGamal</h2>
       <p class="lesson">The real-world fix (ECIES / DHIES): derive a MAC key from the Diffie-Hellman shared secret
         and tag the ciphertext. Now the <em>exact</em> malleability attack above is detected and the decryption is
@@ -342,7 +363,7 @@ app.innerHTML = `
       <span class="section-divider-label">Part 2 &mdash; the signature scheme</span>
     </div>
 
-    <section class="card" aria-labelledby="exhibit8-title">
+    <section id="exhibit8" class="card" aria-labelledby="exhibit8-title">
       <h2 id="exhibit8-title"><span class="badge sign-badge" aria-hidden="true"></span> ElGamal Signatures</h2>
       <p class="lesson">ElGamal's 1985 paper also defined a <em>signature</em> scheme &mdash; the direct ancestor of DSA.
         Signing uses the full group <code>Z<sub>p</sub>*</code> (generator <code>g = 7</code>, a primitive root),
@@ -360,7 +381,7 @@ app.innerHTML = `
       </div>
     </section>
 
-    <section class="card attack" aria-labelledby="exhibit9-title">
+    <section id="exhibit9" class="card attack" aria-labelledby="exhibit9-title">
       <h2 id="exhibit9-title"><span class="badge attack-badge" aria-hidden="true"></span> Attack: Signature Nonce Reuse &rarr; Key Recovery</h2>
       <p class="lesson">Reusing <code>k</code> leaked a single <em>message</em> in the encryption demo above. In signatures it is far worse:
         two signatures that reuse <code>k</code> share <code>r</code>, and a little algebra recovers the signer's
@@ -378,7 +399,7 @@ app.innerHTML = `
       </div>
     </section>
 
-    <section class="card" aria-labelledby="exhibit10-title">
+    <section id="exhibit10" class="card" aria-labelledby="exhibit10-title">
       <h2 id="exhibit10-title"><span class="badge" aria-hidden="true"></span> ElGamal vs RSA</h2>
       <div class="table-wrap" role="region" aria-label="ElGamal versus RSA comparison, scrollable" tabindex="0">
         <table id="elgamal-rsa-table">
@@ -403,7 +424,7 @@ app.innerHTML = `
       <p class="note">Taher ElGamal was Netscape's chief scientist and led the SSL effort there, which is why he is often called the father of SSL — a direct ancestor of modern TLS. The SSL 3.0 specification itself was written by Alan Freier, Philip Karlton, and Paul Kocher, later published as RFC 6101.</p>
     </section>
 
-    <section class="card" aria-labelledby="exhibit11-title">
+    <section id="exhibit11" class="card" aria-labelledby="exhibit11-title">
       <h2 id="exhibit11-title"><span class="badge" aria-hidden="true"></span> Why ElGamal Matters Today</h2>
       <ul class="list">
         <li><strong>DSA:</strong> ElGamal signature variant standardized in FIPS 186.</li>
@@ -423,8 +444,9 @@ app.innerHTML = `
 
     ${relatedDemosHtml}
 
-    <footer class="site-footer">
-      <p>All computation runs locally in your browser. No data leaves your device. Toy group is intentionally insecure &mdash; for learning only.</p>
+    <footer class="scripture-footer">
+      <p class="footer-links">All computation runs locally in your browser. No data leaves your device. Toy group is intentionally insecure &mdash; for learning only.</p>
+      <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
     </footer>
 `;
 
@@ -1576,3 +1598,29 @@ const openOldLinks = (): void => {
 };
 openOldLinks();
 window.addEventListener('hashchange', openOldLinks);
+
+// --- Exhibit strip: underline the exhibit being read -------------------------
+
+const stripLinks = [...document.querySelectorAll<HTMLAnchorElement>('.exhibit-strip-item')];
+const stripTargets = stripLinks.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))));
+let stripFrame = 0;
+const markCurrentExhibit = (): void => {
+  stripFrame = 0;
+  // An exhibit is current once its top has passed just under the sticky top bar.
+  const line = (document.querySelector('.cl-topbar')?.getBoundingClientRect().bottom ?? 0) + 32;
+  let current = -1;
+  stripTargets.forEach((target, i) => {
+    if (target && target.getBoundingClientRect().top <= line) current = i;
+  });
+  // Past the end of the last exhibit (Further reading and below), no cell is current.
+  if (current === stripTargets.length - 1 && (stripTargets[current]?.getBoundingClientRect().bottom ?? 0) < line) current = -1;
+  stripLinks.forEach((link, i) => {
+    if (i === current) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  });
+};
+window.addEventListener('scroll', () => {
+  if (!stripFrame) stripFrame = requestAnimationFrame(markCurrentExhibit);
+}, { passive: true });
+window.addEventListener('resize', markCurrentExhibit);
+markCurrentExhibit();
