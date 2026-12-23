@@ -55,6 +55,122 @@
       "catalogRowAtCheck": null,
       "citation": "T. Kivinen, M. Kojo. More Modular Exponential (MODP) Diffie-Hellman groups for Internet Key Exchange (IKE). RFC 3526, 2003.",
       "catalogIdentityStatus": "Unresolved after bounded exact-DOI and title lookups; no catalog identity assigned."
+    },
+    {
+      "catalogId": "CL10326",
+      "doi": "10.1145/2810103.2813707",
+      "title": "Imperfect Forward Secrecy: How Diffie-Hellman Fails in Practice",
+      "authors": [
+        "David Adrian",
+        "Karthikeyan Bhargavan",
+        "Zakir Durumeric",
+        "Pierrick Gaudry",
+        "Matthew Green",
+        "J. Alex Halderman",
+        "Nadia Heninger",
+        "Drew Springall",
+        "Emmanuel Thomé",
+        "Luke Valenta",
+        "Benjamin VanderSloot",
+        "Eric Wustrow",
+        "Santiago Zanella-Béguelin",
+        "Paul Zimmermann"
+      ],
+      "year": 2015,
+      "publisher": "Association for Computing Machinery",
+      "venue": "Proceedings of the 22nd ACM SIGSAC Conference on Computer and Communications Security",
+      "pages": "5-17",
+      "citation": "D. Adrian, K. Bhargavan, Z. Durumeric, P. Gaudry, M. Green, J. A. Halderman, N. Heninger, D. Springall, E. Thomé, L. Valenta, B. VanderSloot, E. Wustrow, S. Zanella-Béguelin, P. Zimmermann. Imperfect Forward Secrecy: How Diffie-Hellman Fails in Practice. ACM Conference on Computer and Communications Security (CCS), 2015, pp. 5-17.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/2810103.2813707",
+      "catalogIdentityStatus": "DOI, year and first author matched the Master Catalog row; the catalog title gives only the main title, without the subtitle that OpenAlex lists. The note follows the OpenAlex abstract.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "catalogId": "CL17009",
+      "doi": "10.1007/3-540-44448-3_3",
+      "title": "Why Textbook ElGamal and RSA Encryption Are Insecure",
+      "authors": [
+        "Dan Boneh",
+        "Antoine Joux",
+        "Phong Q. Nguyễn"
+      ],
+      "year": 2000,
+      "publisher": "Springer Science+Business Media",
+      "venue": "Advances in Cryptology – ASIACRYPT 2000",
+      "pages": "30-43",
+      "citation": "D. Boneh, A. Joux, P. Q. Nguyen. Why Textbook ElGamal and RSA Encryption Are Insecure. Advances in Cryptology – ASIACRYPT 2000, 2000, pp. 30-43.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-44448-3_3",
+      "catalogIdentityStatus": "DOI, title, year and first author matched the Master Catalog row. OpenAlex has no abstract for this paper; the note follows the title, the OpenAlex keywords and OpenAlex full-text matches for 'meet-in-the-middle', 'preprocessing', 'secret key' and 'symmetric cipher'.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "catalogId": "CL21034",
+      "doi": "10.1007/bfb0054851",
+      "title": "The Decision Diffie-Hellman problem",
+      "authors": [
+        "Dan Boneh"
+      ],
+      "year": 1998,
+      "publisher": "Springer Science+Business Media",
+      "venue": "Algorithmic Number Theory – ANTS III, LNCS 1423",
+      "pages": "48-63",
+      "citation": "D. Boneh. The Decision Diffie-Hellman Problem. Algorithmic Number Theory – ANTS III, LNCS 1423, 1998, pp. 48-63.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/bfb0054851",
+      "catalogIdentityStatus": "DOI, title, year and first author matched the Master Catalog row. OpenAlex has no abstract for this paper, so the note claims no more than the title and the lab's own source note in the exhibit 'Attack: The Bit ElGamal Leaks'.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "catalogId": "CL9699",
+      "doi": "10.1145/3460120.3485257",
+      "title": "On the (In)Security of ElGamal in OpenPGP",
+      "authors": [
+        "Luca De Feo",
+        "Bertram Poettering",
+        "Alessandro Sorniotti"
+      ],
+      "year": 2021,
+      "publisher": "Association for Computing Machinery",
+      "venue": "Proceedings of the 2021 ACM SIGSAC Conference on Computer and Communications Security",
+      "pages": "2066-2080",
+      "citation": "L. De Feo, B. Poettering, A. Sorniotti. On the (In)Security of ElGamal in OpenPGP. ACM Conference on Computer and Communications Security (CCS), 2021, pp. 2066-2080.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3460120.3485257",
+      "catalogIdentityStatus": "DOI, title, year and first author matched the Master Catalog row. The note follows the OpenAlex abstract.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "catalogId": "CL29754",
+      "doi": "10.1007/3-540-45353-9_12",
+      "title": "The Oracle Diffie-Hellman Assumptions and an Analysis of DHIES",
+      "authors": [
+        "Michel Ferreira Abdalla",
+        "Mihir Bellare",
+        "Phillip Rogaway"
+      ],
+      "year": 2001,
+      "publisher": "Springer Science+Business Media",
+      "venue": "Topics in Cryptology — CT-RSA 2001",
+      "pages": "143-158",
+      "citation": "M. Abdalla, M. Bellare, P. Rogaway. The Oracle Diffie-Hellman Assumptions and an Analysis of DHIES. Topics in Cryptology – CT-RSA 2001, LNCS 2020, 2001, pp. 143-158.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-45353-9_12",
+      "catalogIdentityStatus": "DOI, title, year and first author matched the Master Catalog row. OpenAlex has no abstract for this paper, so the note claims no more than the title and points to the lab's own text.",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "catalogId": "EP1998-0006",
+      "doi": "10.1007/bfb0055717",
+      "title": "A practical public key cryptosystem provably secure against adaptive chosen ciphertext attack",
+      "authors": [
+        "Ronald Cramer",
+        "Victor Shoup"
+      ],
+      "year": 1998,
+      "publisher": "Springer Science+Business Media",
+      "venue": "Advances in Cryptology — CRYPTO '98",
+      "pages": "13-25",
+      "citation": "R. Cramer, V. Shoup. A Practical Public Key Cryptosystem Provably Secure against Adaptive Chosen Ciphertext Attack. Advances in Cryptology – CRYPTO '98, LNCS 1462, 1998, pp. 13-25.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/bfb0055717",
+      "catalogIdentityStatus": "DOI, title, year and first author matched the Master Catalog row. OpenAlex has no abstract for this paper, so the note claims no more than the title and points to the lab's own text.",
+      "checkedUtc": "2026-12-23"
     }
   ]
 }

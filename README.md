@@ -101,13 +101,6 @@ npm install
 npm run dev
 ```
 
-## Related Demos
-
-- [crypto-lab-rsa-forge](https://systemslibrarian.github.io/crypto-lab-rsa-forge/) — the other classic public-key family, contrasted with ElGamal in the demo.
-- [crypto-lab-paillier-gate](https://systemslibrarian.github.io/crypto-lab-paillier-gate/) — additively homomorphic encryption for private voting and aggregation.
-- [crypto-lab-threshold-decrypt](https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/) — t-of-n threshold ElGamal decryption with NIZK proofs.
-- [crypto-lab-key-exchange](https://systemslibrarian.github.io/crypto-lab-key-exchange/) — Diffie-Hellman, the discrete-log key agreement ElGamal is built on.
-
 ## Development & Tests
 
 ```bash
@@ -185,19 +178,38 @@ The app does not just describe the failure modes — it lets you trigger them an
   the signer's entire private key. This is the real Sony PS3 ECDSA break, and a far worse outcome than the
   single-message leak from encryption-side reuse (Exhibit 5).
 
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Original ElGamal construction.** T. Elgamal. A public key cryptosystem and a signature scheme based on discrete logarithms. IEEE Transactions on Information Theory, 1985, pp. 469-472. [doi:10.1109/TIT.1985.1057074](https://doi.org/10.1109/TIT.1985.1057074). The original journal publication of the encryption and signature constructions.
+- **Discrete logarithms in deployed groups.** D. Adrian, K. Bhargavan, Z. Durumeric, P. Gaudry, M. Green, J. A. Halderman, N. Heninger, D. Springall, E. Thomé, L. Valenta, B. VanderSloot, E. Wustrow, S. Zanella-Béguelin, P. Zimmermann. Imperfect Forward Secrecy: How Diffie-Hellman Fails in Practice. ACM Conference on Computer and Communications Security (CCS), 2015, pp. 5-17. [doi:10.1145/2810103.2813707](https://doi.org/10.1145/2810103.2813707). Uses the number field sieve, not the generic baby-step/giant-step search of the exhibit “Attack: Cracking the Key”, to compute discrete logarithms in a fixed 512-bit Diffie-Hellman group in about a minute after a week of precomputation, and estimates that 1024-bit groups are within reach of a nation state.
+- **Attack on unencoded ElGamal and RSA messages.** D. Boneh, A. Joux, P. Q. Nguyen. Why Textbook ElGamal and RSA Encryption Are Insecure. Advances in Cryptology – ASIACRYPT 2000, 2000, pp. 30-43. [doi:10.1007/3-540-44448-3_3](https://doi.org/10.1007/3-540-44448-3_3). Shows that plain ElGamal and RSA encryption are insecure without preprocessing of the message: a short secret key, such as a key for a symmetric cipher, can often be recovered from the ciphertext with a meet-in-the-middle attack; like the Challenge, it attacks messages that are encrypted as they are.
+- **Decision Diffie-Hellman survey.** D. Boneh. The Decision Diffie-Hellman Problem. Algorithmic Number Theory – ANTS III, LNCS 1423, 1998, pp. 48-63. [doi:10.1007/bfb0054851](https://doi.org/10.1007/bfb0054851). A survey of the Decision Diffie-Hellman problem, the assumption that the security of properly encoded ElGamal relies on; the exhibit “Attack: The Bit ElGamal Leaks” takes the Legendre-symbol leak that the Challenge exploits from section 1.1 of this paper.
+- **Cross-configuration attacks on ElGamal in OpenPGP.** L. De Feo, B. Poettering, A. Sorniotti. On the (In)Security of ElGamal in OpenPGP. ACM Conference on Computer and Communications Security (CCS), 2021, pp. 2066-2080. [doi:10.1145/3460120.3485257](https://doi.org/10.1145/3460120.3485257). Shows that OpenPGP libraries each implement a slightly different flavour of the ElGamal encryption this lab builds, and that cross-configuration attacks between them recover plaintexts and even secret keys.
+- **Analysis of DHIES.** M. Abdalla, M. Bellare, P. Rogaway. The Oracle Diffie-Hellman Assumptions and an Analysis of DHIES. Topics in Cryptology – CT-RSA 2001, LNCS 2020, 2001, pp. 143-158. [doi:10.1007/3-540-45353-9_12](https://doi.org/10.1007/3-540-45353-9_12). Defines the Oracle Diffie-Hellman assumptions and analyzes DHIES, the Diffie-Hellman encryption scheme with a MAC that the exhibit “Defense: Authenticated ElGamal” follows to reject the mauled ciphertext.
+- **Original Cramer–Shoup paper.** R. Cramer, V. Shoup. A Practical Public Key Cryptosystem Provably Secure against Adaptive Chosen Ciphertext Attack. Advances in Cryptology – CRYPTO '98, LNCS 1462, 1998, pp. 13-25. [doi:10.1007/bfb0055717](https://doi.org/10.1007/bfb0055717). Introduces the Cramer–Shoup cryptosystem and proves it secure against adaptive chosen-ciphertext attack; the Cramer–Shoup exhibit walks through its validity check.
+- **Published group parameters.** T. Kivinen, M. Kojo. More Modular Exponential (MODP) Diffie-Hellman groups for Internet Key Exchange (IKE). RFC 3526, 2003. [doi:10.17487/RFC3526](https://doi.org/10.17487/RFC3526). The RFC defining Group 14, separately from the lab’s small arithmetic example.
+
+<!-- END GENERATED FURTHER READING -->
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [RSA Forge](https://systemslibrarian.github.io/crypto-lab-rsa-forge/)
+- [Paillier Gate](https://systemslibrarian.github.io/crypto-lab-paillier-gate/)
+- [Threshold Decrypt](https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/)
+- [Key Exchange](https://systemslibrarian.github.io/crypto-lab-key-exchange/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
+The page and these two lists share `src/reading.json` and `src/related.json`: `npm run reading:write` writes them into this README, and the page renders them from the same files in `src/further-reading.ts`. The build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
 ---
 
 *Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
 
 *"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
-## Further reading
-
-<!-- BEGIN GENERATED FURTHER READING -->
-
-- **Original ElGamal construction.** T. Elgamal. A public key cryptosystem and a signature scheme based on discrete logarithms. IEEE Transactions on Information Theory, 1985, pp. 469-472. [doi:10.1109/TIT.1985.1057074](https://doi.org/10.1109/TIT.1985.1057074). The original journal publication of the encryption and signature constructions.
-- **Published group parameters.** T. Kivinen, M. Kojo. More Modular Exponential (MODP) Diffie-Hellman groups for Internet Key Exchange (IKE). RFC 3526, 2003. [doi:10.17487/RFC3526](https://doi.org/10.17487/RFC3526). The RFC defining Group 14, separately from the lab’s small arithmetic example.
-
-<!-- END GENERATED FURTHER READING -->
-
-The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

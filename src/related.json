@@ -1,0 +1,6 @@
+[
+  { "id": "rsa-forge", "title": "RSA Forge" },
+  { "id": "paillier-gate", "title": "Paillier Gate" },
+  { "id": "threshold-decrypt", "title": "Threshold Decrypt" },
+  { "id": "key-exchange", "title": "Key Exchange" }
+]

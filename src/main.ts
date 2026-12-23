@@ -1,5 +1,6 @@
 import { qrMarkup, mountQRPanel } from './qrPanel';
 import { mountElGamalChallenge } from './student-challenge';
+import { furtherReadingHtml, relatedDemosHtml } from './further-reading';
 import './style.css';
 import { decrypt, encrypt, encryptWithEphemeral, generateKeyPair, messageToText, multiplyHomomorphic, rerandomize, textToMessage, type ElGamalCiphertext, type ElGamalKeyPair } from './elgamal';
 import { GROUP14, TOY_GROUP, type ElGamalGroup } from './groups';
@@ -418,13 +419,11 @@ app.innerHTML = `
 
     <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
 
+    ${furtherReadingHtml}
+
+    ${relatedDemosHtml}
+
     <footer class="site-footer">
-      <p>Related demos:
-        <a href="https://systemslibrarian.github.io/crypto-lab-rsa-forge/" target="_blank" rel="noopener noreferrer">crypto-lab-rsa-forge</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-paillier-gate/" target="_blank" rel="noopener noreferrer">crypto-lab-paillier-gate</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/" target="_blank" rel="noopener noreferrer">crypto-lab-threshold-decrypt</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-key-exchange/" target="_blank" rel="noopener noreferrer">crypto-lab-key-exchange</a>
-      </p>
       <p>All computation runs locally in your browser. No data leaves your device. Toy group is intentionally insecure &mdash; for learning only.</p>
     </footer>
 `;

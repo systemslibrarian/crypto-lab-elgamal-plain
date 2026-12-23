@@ -8,6 +8,54 @@
     "note": "The original journal publication of the encryption and signature constructions."
   },
   {
+    "label": "Discrete logarithms in deployed groups",
+    "citation": "D. Adrian, K. Bhargavan, Z. Durumeric, P. Gaudry, M. Green, J. A. Halderman, N. Heninger, D. Springall, E. Thomé, L. Valenta, B. VanderSloot, E. Wustrow, S. Zanella-Béguelin, P. Zimmermann. Imperfect Forward Secrecy: How Diffie-Hellman Fails in Practice. ACM Conference on Computer and Communications Security (CCS), 2015, pp. 5-17.",
+    "doi": "10.1145/2810103.2813707",
+    "catalogId": "CL10326",
+    "checkedUtc": "2026-12-23",
+    "note": "Uses the number field sieve, not the generic baby-step/giant-step search of the exhibit “Attack: Cracking the Key”, to compute discrete logarithms in a fixed 512-bit Diffie-Hellman group in about a minute after a week of precomputation, and estimates that 1024-bit groups are within reach of a nation state."
+  },
+  {
+    "label": "Attack on unencoded ElGamal and RSA messages",
+    "citation": "D. Boneh, A. Joux, P. Q. Nguyen. Why Textbook ElGamal and RSA Encryption Are Insecure. Advances in Cryptology – ASIACRYPT 2000, 2000, pp. 30-43.",
+    "doi": "10.1007/3-540-44448-3_3",
+    "catalogId": "CL17009",
+    "checkedUtc": "2026-12-23",
+    "note": "Shows that plain ElGamal and RSA encryption are insecure without preprocessing of the message: a short secret key, such as a key for a symmetric cipher, can often be recovered from the ciphertext with a meet-in-the-middle attack; like the Challenge, it attacks messages that are encrypted as they are."
+  },
+  {
+    "label": "Decision Diffie-Hellman survey",
+    "citation": "D. Boneh. The Decision Diffie-Hellman Problem. Algorithmic Number Theory – ANTS III, LNCS 1423, 1998, pp. 48-63.",
+    "doi": "10.1007/bfb0054851",
+    "catalogId": "CL21034",
+    "checkedUtc": "2026-12-23",
+    "note": "A survey of the Decision Diffie-Hellman problem, the assumption that the security of properly encoded ElGamal relies on; the exhibit “Attack: The Bit ElGamal Leaks” takes the Legendre-symbol leak that the Challenge exploits from section 1.1 of this paper."
+  },
+  {
+    "label": "Cross-configuration attacks on ElGamal in OpenPGP",
+    "citation": "L. De Feo, B. Poettering, A. Sorniotti. On the (In)Security of ElGamal in OpenPGP. ACM Conference on Computer and Communications Security (CCS), 2021, pp. 2066-2080.",
+    "doi": "10.1145/3460120.3485257",
+    "catalogId": "CL9699",
+    "checkedUtc": "2026-12-23",
+    "note": "Shows that OpenPGP libraries each implement a slightly different flavour of the ElGamal encryption this lab builds, and that cross-configuration attacks between them recover plaintexts and even secret keys."
+  },
+  {
+    "label": "Analysis of DHIES",
+    "citation": "M. Abdalla, M. Bellare, P. Rogaway. The Oracle Diffie-Hellman Assumptions and an Analysis of DHIES. Topics in Cryptology – CT-RSA 2001, LNCS 2020, 2001, pp. 143-158.",
+    "doi": "10.1007/3-540-45353-9_12",
+    "catalogId": "CL29754",
+    "checkedUtc": "2026-12-23",
+    "note": "Defines the Oracle Diffie-Hellman assumptions and analyzes DHIES, the Diffie-Hellman encryption scheme with a MAC that the exhibit “Defense: Authenticated ElGamal” follows to reject the mauled ciphertext."
+  },
+  {
+    "label": "Original Cramer–Shoup paper",
+    "citation": "R. Cramer, V. Shoup. A Practical Public Key Cryptosystem Provably Secure against Adaptive Chosen Ciphertext Attack. Advances in Cryptology – CRYPTO '98, LNCS 1462, 1998, pp. 13-25.",
+    "doi": "10.1007/bfb0055717",
+    "catalogId": "EP1998-0006",
+    "checkedUtc": "2026-12-23",
+    "note": "Introduces the Cramer–Shoup cryptosystem and proves it secure against adaptive chosen-ciphertext attack; the Cramer–Shoup exhibit walks through its validity check."
+  },
+  {
     "doi": "10.17487/RFC3526",
     "citation": "T. Kivinen, M. Kojo. More Modular Exponential (MODP) Diffie-Hellman groups for Internet Key Exchange (IKE). RFC 3526, 2003.",
     "catalogId": null,
