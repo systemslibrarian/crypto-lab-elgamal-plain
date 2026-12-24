@@ -38,18 +38,19 @@ bit is 0, and `m1` when it is 1. You win a game when your answer equals the hidd
 `run_game.py` prints what happened in each game, then your success rate with a 95% interval.
 Add `--trials 20` to play more games.
 
+As on the page, your program runs in its own Python process and gets only the methods of the oracle.
+The secret values stay in the other process. Your program may use 4 seconds for each game. An error, a
+broken rule or more time than that ends the whole run, and the stopped game is not a win and not a loss.
+
 ## What is in the kit
 
 - `starters/`: programs for you to finish.
 - `solutions/`: one worked answer for each exercise. Try it yourself first.
 - `oracle.py`: ElGamal, the subgroup encoding and the rules of the game.
 - `run_game.py`: plays the games and counts the wins.
+- `labkit/separate_process.py`: runs your program in its own process.
 - `labkit/`: small helper functions. You do not need them for these exercises.
 - `tests/` and `fixtures/`: checks for the kit itself. Run them with
   `python3 -m unittest discover -s tests`.
-
-On your own computer, a program could also read the hidden bit from Python's memory or change these
-files. That says nothing about ElGamal, so use only `oracle.challenge()`. On the page, your program
-cannot reach the hidden bit.
 
 This is a small teaching program. Real software should use a maintained and reviewed library.

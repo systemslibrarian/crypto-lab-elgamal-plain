@@ -136,7 +136,7 @@ not just as modules:
   error message
 - `e2e/challenge.spec.ts` — runs real Python in the page and checks the panel, both exercises and the errors
 
-The Python kit has 11 tests of its own (`npm run test:python`). The page and the kit are two separate
+The Python kit has 18 tests of its own (`npm run test:python`). The page and the kit are two separate
 versions of the same game, and both must agree with `python/fixtures/message-bit.json`. That file was
 made with OpenSSL and GNU `bc`, not with this lab's code.
 
