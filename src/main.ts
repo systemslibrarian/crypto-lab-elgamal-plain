@@ -140,7 +140,7 @@ app.innerHTML = `
       <h2 id="exhibit-dlog-title"><span class="badge" aria-hidden="true"></span> Visualizing the Hard Problem</h2>
       <p class="lesson">Forward is easy: pick an exponent <code>x</code> and compute <code>y = g<sup>x</sup> mod p</code>.
         Backward &mdash; finding <code>x</code> from <code>y</code> &mdash; has no known fast method on an ordinary
-        computer when <code>p</code> is large. The plot shows <code>g<sup>x</sup></code> for every <code>x</code> in the
+        computer when <code>p</code> is large and well chosen. The plot shows <code>g<sup>x</sup></code> for every <code>x</code> in the
         toy group. You will see no line or curve, but a picture that looks random does not prove that a problem is hard.
         An attacker does not have to try every <code>x</code> either: the <a href="#exhibit4">key-cracking attack
         below</a> needs at most 64 steps here, not 1,019. With a 2048-bit <code>p</code>, every such method takes far
