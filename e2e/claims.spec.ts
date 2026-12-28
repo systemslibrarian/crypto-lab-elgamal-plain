@@ -282,10 +282,18 @@ test('encryption is non-deterministic and still decrypts in RFC 3526 Group 14', 
   // Switching groups must clear the old keys rather than mix parameter sets.
   await page.locator('#keygen-btn').click();
   await expect(page.locator('#private-key')).not.toHaveText('Not generated');
+  const groupNote = page.locator('#group-note');
+  await expect(groupNote).toContainText('TOY mode');
   await page.locator('#group-select').selectOption('rfc3526');
+  // The note is the menu's description too, so the toy warning must follow the selection.
+  await expect(groupNote).not.toContainText('TOY mode');
+  await expect(groupNote).toContainText('still plain ElGamal: it leaks one bit of a raw message');
   await expect(page.locator('#private-key')).toHaveText('Not generated');
   await expect(page.locator('#public-key')).toHaveText('Not generated');
   expect(await textOf(page, 'encrypt-output')).toContain('RFC 3526 Group 14 (2048-bit) selected');
+  await page.locator('#group-select').selectOption('toy');
+  await expect(groupNote).toContainText('TOY mode');
+  await page.locator('#group-select').selectOption('rfc3526');
 
   await page.locator('#keygen-btn').click();
   const pub = (await page.locator('#public-key').textContent()) ?? '';
@@ -389,6 +397,15 @@ test('the discrete-log scatter plots the whole subgroup and the marker sits on i
   await expect(page.locator('#viz-readout')).toHaveText(
     `x = ${randomExp}, y = g^${randomExp} mod p = ${modPow(G, randomExp, P)}`
   );
+
+  // The plot is no evidence of hardness, and the next attack on the page does have a shortcut.
+  const lesson = ((await page.locator('#exhibit-dlog .lesson').textContent()) ?? '').replace(/\s+/g, ' ');
+  expect(lesson).not.toContain('no shortcut');
+  expect(lesson).toContain('does not prove');
+  await expect(page.locator('#exhibit-dlog .lesson a')).toHaveAttribute('href', '#exhibit4');
+  // Its step count is the attack's own worst case: m baby steps, then floor((q-1)/m)+1 giant steps.
+  const m = sqrtCeil(Q);
+  expect(lesson).toContain(`needs at most ${m + (Q - 1n) / m + 1n} steps here, not 1,019.`);
 });
 
 // --- Exhibit 2: multiplicative homomorphism ---------------------------------

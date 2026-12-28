@@ -9,7 +9,7 @@ This project is an educational, no-backend lab for plain ElGamal encryption, imp
 - Uses square-and-multiply modular exponentiation
 - Uses `crypto.getRandomValues` for all randomness
 - Demonstrates natural non-determinism (fresh ephemeral `k`)
-- Visualizes the discrete-log hardness with an interactive `g^x mod p` scatter plot
+- Plots `g^x mod p` for the toy group in an interactive scatter plot
 - Demonstrates multiplicative homomorphism
 - Demonstrates ciphertext re-randomization for mix-net style unlinkability
 - Implements the **ElGamal signature scheme** (sign / verify) over a primitive-root group
@@ -39,7 +39,7 @@ Do not use this for bulk file encryption. Plain ElGamal ciphertexts are large an
 
 **[systemslibrarian.github.io/crypto-lab-elgamal-plain](https://systemslibrarian.github.io/crypto-lab-elgamal-plain/)**
 
-The demo opens with a guided encrypt/decrypt walkthrough showing live values, plots the discrete-log hardness as a `g^x mod p` scatter, and demonstrates multiplicative homomorphism and ciphertext re-randomization. A Security Lab lets you trigger the failure modes yourself — discrete-log key recovery on the toy group, ephemeral-key reuse, ciphertext malleability, and signature nonce reuse — and an authenticated ElGamal exhibit shows the fix. You can switch between the toy group (`p = 2039`) and RFC 3526 Group 14.
+The demo opens with a guided encrypt/decrypt walkthrough showing live values, plots `g^x mod p` for every exponent of the toy group, and demonstrates multiplicative homomorphism and ciphertext re-randomization. A Security Lab lets you trigger the failure modes yourself — discrete-log key recovery on the toy group, ephemeral-key reuse, ciphertext malleability, and signature nonce reuse — and an authenticated ElGamal exhibit shows the fix. You can switch between the toy group (`p = 2039`) and RFC 3526 Group 14.
 
 ## Challenge: Tell Which Message Was Encrypted
 

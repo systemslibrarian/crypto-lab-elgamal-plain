@@ -139,9 +139,12 @@ app.innerHTML = `
     <section id="exhibit-dlog" class="card" aria-labelledby="exhibit-dlog-title">
       <h2 id="exhibit-dlog-title"><span class="badge" aria-hidden="true"></span> Visualizing the Hard Problem</h2>
       <p class="lesson">Forward is easy: pick an exponent <code>x</code> and compute <code>y = g<sup>x</sup> mod p</code>.
-        Backward &mdash; finding <code>x</code> from <code>y</code> &mdash; has no shortcut. The plot shows
-        <code>g<sup>x</sup></code> for every <code>x</code> in the toy group: no line, curve, or pattern to exploit,
-        so recovering <code>x</code> means searching. Drag the slider and watch the point leap unpredictably.</p>
+        Backward &mdash; finding <code>x</code> from <code>y</code> &mdash; has no known fast method on an ordinary
+        computer when <code>p</code> is large. The plot shows <code>g<sup>x</sup></code> for every <code>x</code> in the
+        toy group. You will see no line or curve, but a picture that looks random does not prove that a problem is hard.
+        An attacker does not have to try every <code>x</code> either: the <a href="#exhibit4">key-cracking attack
+        below</a> needs at most 64 steps here, not 1,019. With a 2048-bit <code>p</code>, every such method takes far
+        too long. Drag the slider and watch the point jump around.</p>
       <label for="viz-exp">Exponent x = <output id="viz-exp-out">1</output>
         <input id="viz-exp" type="range" min="0" max="1018" value="1" step="1" />
       </label>
@@ -149,7 +152,7 @@ app.innerHTML = `
         <button id="viz-random" type="button">Random exponent</button>
       </div>
       <div id="viz-container" class="viz-container" role="img"
-        aria-label="Scatter plot of g to the power x modulo p across the toy group, showing no exploitable pattern."></div>
+        aria-label="Scatter plot of g to the power x modulo p across the toy group, showing no visible pattern."></div>
       <p id="viz-readout" class="note" aria-live="polite">x = 1, y = g^1 mod p = 2</p>
     </section>
 
@@ -784,8 +787,18 @@ document.querySelectorAll<HTMLButtonElement>('.copy-btn').forEach((btn) => {
 
 // --- Exhibit 1: keygen / encrypt / decrypt ----------------------------------
 
+// The note under the group menu describes the selected group. It is also the menu's description
+// for a screen reader, so it must not keep the toy warning after the group changes.
+function syncGroupNote(): void {
+  must('group-note').textContent = currentGroup().isToy
+    ? 'TOY mode is for visualization only and is completely insecure.'
+    : 'Real-size numbers, but still plain ElGamal: it leaks one bit of a raw message, and an attacker can change a ciphertext without the key. The attacks below show both.';
+}
+syncGroupNote();
+
 groupSelect.addEventListener('change', () => {
   selectedGroup = currentGroup();
+  syncGroupNote();
   keypair = null;
   lastCiphertext = null;
   previousCiphertext = null;
